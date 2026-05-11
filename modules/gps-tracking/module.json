@@ -1,0 +1,10 @@
+{
+  "name": "gps-tracking",
+  "version": "1.0.0",
+  "description": "GPS tracking module — real-time location, geofencing, route history",
+  "author": "Security ERP Team",
+  "icon": "map-pin",
+  "routes": { "page": "/gps", "api": "/api/gps" },
+  "permissions": ["gps.read"],
+  "menu": { "label": "GPS Tracking", "icon": "map-pin", "order": 4, "roles": ["admin", "manager", "supervisor", "controlroom"] }
+}

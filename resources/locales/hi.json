@@ -1,0 +1,60 @@
+{
+  "app": {
+    "name": "सिक्योरिटी ईआरपी",
+    "tagline": "एंटरप्राइज सिक्योरिटी गार्ड प्रबंधन"
+  },
+  "nav": {
+    "dashboard": "डैशबोर्ड",
+    "controlroom": "कंट्रोल रूम",
+    "guards": "गार्ड",
+    "clients": "क्लाइंट",
+    "sites": "साइट",
+    "attendance": "उपस्थिति",
+    "patrol": "पेट्रोल",
+    "incidents": "घटनाएं",
+    "visitors": "आगंतुक",
+    "shifts": "शिफ्ट",
+    "payroll": "वेतन",
+    "billing": "बिलिंग",
+    "reports": "रिपोर्ट",
+    "settings": "सेटिंग्स"
+  },
+  "common": {
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "delete": "हटाएं",
+    "edit": "संपादित करें",
+    "view": "देखें",
+    "create": "बनाएं",
+    "search": "खोजें",
+    "filter": "फ़िल्टर",
+    "export": "निर्यात",
+    "loading": "लोड हो रहा है...",
+    "noData": "कोई डेटा नहीं मिला",
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "confirm": "पुष्टि करें",
+    "success": "सफल",
+    "error": "त्रुटि"
+  },
+  "guard": {
+    "title": "गार्ड",
+    "addNew": "नया गार्ड जोड़ें",
+    "onDuty": "ड्यूटी पर",
+    "offDuty": "ड्यूटी से बाहर",
+    "onLeave": "छुट्टी पर"
+  },
+  "attendance": {
+    "title": "उपस्थिति",
+    "checkIn": "चेक इन",
+    "checkOut": "चेक आउट",
+    "present": "उपस्थित",
+    "absent": "अनुपस्थित",
+    "late": "देर से"
+  },
+  "messages": {
+    "loginSuccess": "लॉगिन सफल",
+    "loginFailed": "गलत ईमेल या पासवर्ड",
+    "savedSuccessfully": "सफलतापूर्वक सहेजा गया"
+  }
+}

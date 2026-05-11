@@ -1,0 +1,14 @@
+{
+  "name": "notifications",
+  "version": "1.0.0",
+  "description": "Notification plugin with email, SMS, and in-app notification support",
+  "author": "Security ERP Team",
+  "main": "index.js",
+  "dependencies": ["nodemailer"],
+  "config": {
+    "emailEnabled": true,
+    "smsEnabled": false,
+    "pushEnabled": false,
+    "defaultFrom": "Security ERP <noreply@securityerp.com>"
+  }
+}

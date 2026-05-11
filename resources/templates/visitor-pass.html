@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Visitor Pass {{passNumber}}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 30px; }
+    .pass { max-width: 400px; margin: 0 auto; border: 2px solid #0f3460; border-radius: 12px; overflow: hidden; }
+    .pass-header { background: #0f3460; color: #fff; padding: 16px; text-align: center; }
+    .pass-header h2 { margin: 0; font-size: 18px; } .pass-header p { margin: 4px 0 0; font-size: 12px; opacity: 0.8; }
+    .pass-body { padding: 20px; }
+    .pass-field { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+    .pass-field .label { color: #666; } .pass-field .value { font-weight: 600; }
+    .pass-footer { padding: 12px 20px; background: #f8f9fa; text-align: center; font-size: 11px; color: #999; }
+    .pass-number { font-size: 20px; font-weight: 700; color: #e94560; text-align: center; padding: 12px; letter-spacing: 2px; }
+  </style>
+</head>
+<body>
+  <div class="pass">
+    <div class="pass-header"><h2>VISITOR PASS</h2><p>Security ERP</p></div>
+    <div class="pass-number">{{passNumber}}</div>
+    <div class="pass-body">
+      <div class="pass-field"><span class="label">Visitor Name</span><span class="value">{{visitorName}}</span></div>
+      <div class="pass-field"><span class="label">Company</span><span class="value">{{company}}</span></div>
+      <div class="pass-field"><span class="label">Site</span><span class="value">{{siteName}}</span></div>
+      <div class="pass-field"><span class="label">Purpose</span><span class="value">{{purpose}}</span></div>
+      <div class="pass-field"><span class="label">Meeting</span><span class="value">{{whomToMeet}}</span></div>
+      <div class="pass-field"><span class="label">Valid Date</span><span class="value">{{expectedDate}}</span></div>
+      <div class="pass-field"><span class="label">Valid Time</span><span class="value">{{expectedTimeFrom}} - {{expectedTimeTo}}</span></div>
+      <div class="pass-field"><span class="label">Vehicle</span><span class="value">{{vehicleNumber}}</span></div>
+    </div>
+    <div class="pass-footer">Issued: {{issuedAt}} — Please return this pass at exit.</div>
+  </div>
+</body>
+</html>

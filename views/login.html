@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Security ERP</title>
+  <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo">SE</div>
+        <h1>Security ERP</h1>
+        <p>Sign in to your account</p>
+      </div>
+      <div class="login-body">
+        <div class="login-error" id="loginError">
+          <span>&#9888;</span>
+          <span id="loginErrorText"></span>
+        </div>
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="admin@securityerp.com" required autocomplete="email" autofocus>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+              <button type="button" class="password-toggle" onclick="togglePassword()">&#128065;</button>
+            </div>
+          </div>
+          <button type="submit" class="login-submit" id="loginBtn">Sign In</button>
+          <div class="login-loading" id="loginLoading">
+            <div class="spinner"></div>
+            <span>Signing in...</span>
+          </div>
+        </form>
+      </div>
+      <div class="login-footer">
+        <a href="#" onclick="alert('Contact your administrator to reset password')">Forgot password?</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      var email = document.getElementById('email').value.trim();
+      var password = document.getElementById('password').value;
+      var btn = document.getElementById('loginBtn');
+      var loading = document.getElementById('loginLoading');
+      var errorDiv = document.getElementById('loginError');
+      var errorText = document.getElementById('loginErrorText');
+
+      if (!email || !password) {
+        showError('Please enter email and password');
+        return;
+      }
+
+      btn.style.display = 'none';
+      loading.classList.add('visible');
+      errorDiv.classList.remove('visible');
+
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', '/api/auth/login', true);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState !== 4) return;
+        btn.style.display = 'block';
+        loading.classList.remove('visible');
+
+        try {
+          var response = JSON.parse(xhr.responseText);
+          if (xhr.status === 200 && response.success) {
+            localStorage.setItem('auth_token', response.data.token);
+            localStorage.setItem('auth_user', JSON.stringify(response.data.user));
+            if (response.data.refreshToken) {
+              localStorage.setItem('auth_refresh', response.data.refreshToken);
+            }
+            window.location.href = '/dashboard';
+          } else {
+            showError(response.error || 'Login failed. Please try again.');
+          }
+        } catch (err) {
+          showError('An error occurred. Please try again.');
+        }
+      };
+      xhr.onerror = function() {
+        btn.style.display = 'block';
+        loading.classList.remove('visible');
+        showError('Network error. Please check your connection.');
+      };
+      xhr.send(JSON.stringify({ email: email, password: password }));
+    }
+
+    function showError(message) {
+      var errorDiv = document.getElementById('loginError');
+      var errorText = document.getElementById('loginErrorText');
+      errorText.textContent = message;
+      errorDiv.classList.add('visible');
+    }
+
+    function togglePassword() {
+      var input = document.getElementById('password');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    if (localStorage.getItem('auth_token')) {
+      window.location.href = '/dashboard';
+    }
+  </script>
+</body>
+</html>

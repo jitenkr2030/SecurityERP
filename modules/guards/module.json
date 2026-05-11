@@ -1,0 +1,23 @@
+{
+  "name": "guards",
+  "version": "1.0.0",
+  "description": "Guard management module — profiles, assignments, documents, tracking",
+  "author": "Security ERP Team",
+  "icon": "shield-check",
+  "routes": {
+    "page": "/guards",
+    "api": "/api/guards"
+  },
+  "permissions": ["guards.read", "guards.create", "guards.update", "guards.delete"],
+  "menu": {
+    "label": "Guards",
+    "icon": "shield-check",
+    "order": 1,
+    "roles": ["admin", "manager", "supervisor"]
+  },
+  "submenus": [
+    { "label": "All Guards", "path": "/guards", "order": 1 },
+    { "label": "Add Guard", "path": "/guards/new", "order": 2, "permission": "guards.create" },
+    { "label": "Guard Reports", "path": "/reports/guards", "order": 3 }
+  ]
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Payslip {{payroll.payrollNumber}}</title>
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 13px; color: #333; margin: 0; padding: 40px; }
+    .header { text-align: center; border-bottom: 3px solid #0f3460; padding-bottom: 16px; margin-bottom: 24px; }
+    .company-name { font-size: 22px; font-weight: 700; color: #0f3460; }
+    .payslip-title { font-size: 16px; color: #e94560; margin-top: 8px; }
+    .employee-info { display: flex; justify-content: space-between; margin-bottom: 24px; }
+    .employee-info .left, .employee-info .right { width: 48%; }
+    .info-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f0f0f0; font-size: 12px; }
+    .info-row .label { color: #666; } .info-row .value { font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    th { background: #0f3460; color: #fff; padding: 8px 12px; text-align: left; font-size: 11px; text-transform: uppercase; }
+    td { padding: 8px 12px; border-bottom: 1px solid #eee; font-size: 12px; }
+    .total-row { font-weight: 700; background: #f8f9fa; }
+    .net-salary { text-align: center; background: #0f3460; color: #fff; padding: 16px; font-size: 20px; font-weight: 700; margin-top: 20px; }
+    .footer { margin-top: 30px; font-size: 11px; color: #999; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="company-name">{{company.name}}</div>
+    <div class="company-details" style="font-size:12px;color:#666;">{{company.address}}</div>
+    <div class="payslip-title">PAYSLIP — {{payroll.month}}</div>
+  </div>
+  <div class="employee-info">
+    <div class="left">
+      <div class="info-row"><span class="label">Name</span><span class="value">{{payroll.guardName}}</span></div>
+      <div class="info-row"><span class="label">Employee ID</span><span class="value">{{payroll.employeeId}}</span></div>
+      <div class="info-row"><span class="label">Designation</span><span class="value">{{payroll.designation}}</span></div>
+    </div>
+    <div class="right">
+      <div class="info-row"><span class="label">Month</span><span class="value">{{payroll.month}}</span></div>
+      <div class="info-row"><span class="label">Working Days</span><span class="value">{{payroll.workingDays}}</span></div>
+      <div class="info-row"><span class="label">Overtime Hours</span><span class="value">{{payroll.totalOvertimeHours}}</span></div>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Earnings</th><th style="text-align:right;">Amount (Rs.)</th></tr></thead>
+    <tbody>
+      <tr><td>Basic Salary</td><td style="text-align:right;">{{payroll.earnings.basic}}</td></tr>
+      <tr><td>HRA</td><td style="text-align:right;">{{payroll.earnings.hra}}</td></tr>
+      <tr><td>DA</td><td style="text-align:right;">{{payroll.earnings.da}}</td></tr>
+      <tr><td>Conveyance</td><td style="text-align:right;">{{payroll.earnings.conveyance}}</td></tr>
+      <tr><td>Medical</td><td style="text-align:right;">{{payroll.earnings.medical}}</td></tr>
+      <tr><td>Overtime</td><td style="text-align:right;">{{payroll.earnings.overtime}}</td></tr>
+      <tr class="total-row"><td>Gross Earnings</td><td style="text-align:right;">{{payroll.grossEarnings}}</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Deductions</th><th style="text-align:right;">Amount (Rs.)</th></tr></thead>
+    <tbody>
+      <tr><td>PF</td><td style="text-align:right;">{{payroll.deductions.pf}}</td></tr>
+      <tr><td>ESI</td><td style="text-align:right;">{{payroll.deductions.esi}}</td></tr>
+      <tr><td>Professional Tax</td><td style="text-align:right;">{{payroll.deductions.professionalTax}}</td></tr>
+      <tr class="total-row"><td>Total Deductions</td><td style="text-align:right;">{{payroll.totalDeductions}}</td></tr>
+    </tbody>
+  </table>
+  <div class="net-salary">Net Salary: Rs. {{payroll.netSalary}}</div>
+  <div class="footer">This is a system-generated payslip. — Security ERP</div>
+</body>
+</html>

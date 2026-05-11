@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Security ERP</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <div class="app-container">
+    <nav id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">SE</div>
+        <h2>Security ERP</h2>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section">Main</div>
+        <a href="/dashboard" class="nav-item active"><span class="nav-icon">&#127968;</span> Dashboard</a>
+        <a href="/controlroom" class="nav-item"><span class="nav-icon">&#128187;</span> Control Room</a>
+        <div class="nav-section">Operations</div>
+        <a href="/guards" class="nav-item"><span class="nav-icon">&#128100;</span> Guards</a>
+        <a href="/clients" class="nav-item"><span class="nav-icon">&#128188;</span> Clients</a>
+        <a href="/sites" class="nav-item"><span class="nav-icon">&#127970;</span> Sites</a>
+        <div class="nav-section">Tracking</div>
+        <a href="/attendance" class="nav-item"><span class="nav-icon">&#128197;</span> Attendance</a>
+        <a href="/patrol" class="nav-item"><span class="nav-icon">&#128208;</span> Patrols</a>
+        <a href="/incidents" class="nav-item"><span class="nav-icon">&#9888;</span> Incidents</a>
+        <a href="/visitors" class="nav-item"><span class="nav-icon">&#128101;</span> Visitors</a>
+        <div class="nav-section">Finance</div>
+        <a href="/shifts" class="nav-item"><span class="nav-icon">&#128338;</span> Shifts</a>
+        <a href="/payroll" class="nav-item"><span class="nav-icon">&#128176;</span> Payroll</a>
+        <a href="/billing" class="nav-item"><span class="nav-icon">&#128196;</span> Billing</a>
+        <div class="nav-section">Analytics</div>
+        <a href="/reports" class="nav-item"><span class="nav-icon">&#128202;</span> Reports</a>
+        <a href="/settings" class="nav-item"><span class="nav-icon">&#9881;</span> Settings</a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-details">
+            <div class="user-name" id="userName">Admin</div>
+            <div class="user-role" id="userRole">admin</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div class="header-left">
+          <button class="menu-toggle" onclick="toggleSidebar()">&#9776;</button>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="header-actions">
+          <span class="text-sm text-muted" id="lastUpdated"></span>
+          <button class="btn btn-outline btn-sm" onclick="loadDashboard()">&#8635; Refresh</button>
+        </div>
+      </header>
+
+      <!-- Quick Stats -->
+      <div class="quick-stats">
+        <div class="quick-stat-card guards">
+          <div class="stat-icon">&#128100;</div>
+          <div class="stat-number" id="statActiveGuards">—</div>
+          <div class="stat-title">Active Guards</div>
+          <div class="stat-subtitle" id="statOnDuty">— on duty</div>
+        </div>
+        <div class="quick-stat-card attendance">
+          <div class="stat-icon">&#9989;</div>
+          <div class="stat-number" id="statAttendance">—</div>
+          <div class="stat-title">Attendance Rate</div>
+          <div class="stat-subtitle">Today</div>
+        </div>
+        <div class="quick-stat-card patrols">
+          <div class="stat-icon">&#128208;</div>
+          <div class="stat-number" id="statPatrols">—</div>
+          <div class="stat-title">Patrols</div>
+          <div class="stat-subtitle" id="statPatrolSub">Completed today</div>
+        </div>
+        <div class="quick-stat-card alerts">
+          <div class="stat-icon">&#128276;</div>
+          <div class="stat-number" id="statAlerts">—</div>
+          <div class="stat-title">Active Alerts</div>
+          <div class="stat-subtitle" id="statIncidents">— open incidents</div>
+        </div>
+      </div>
+
+      <!-- Charts & Widgets -->
+      <div class="dashboard-grid">
+        <!-- Attendance Chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Attendance — Last 7 Days</h3>
+          </div>
+          <div class="chart-body">
+            <canvas id="attendanceChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Recent Alerts -->
+        <div class="recent-alerts">
+          <div class="widget-header">
+            <h3>Recent Alerts</h3>
+            <a href="/alerts" class="btn btn-sm btn-outline">View All</a>
+          </div>
+          <div id="alertsList">
+            <div class="loading-overlay"><div class="spinner"></div></div>
+          </div>
+        </div>
+
+        <!-- Site Summary -->
+        <div class="chart-card full-width">
+          <div class="chart-header">
+            <h3>Site Staffing Overview</h3>
+            <a href="/sites" class="btn btn-sm btn-outline">Manage Sites</a>
+          </div>
+          <div id="siteSummaryGrid" class="site-grid">
+            <div class="loading-overlay"><div class="spinner"></div></div>
+          </div>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="chart-card full-width">
+          <div class="chart-header">
+            <h3>Recent Activity</h3>
+          </div>
+          <div id="activityFeed" class="activity-feed">
+            <div class="loading-overlay"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set user info
+      var user = App.getStoredUser();
+      if (user) {
+        var avatar = document.getElementById('userAvatar');
+        var name = document.getElementById('userName');
+        var role = document.getElementById('userRole');
+        if (avatar) avatar.textContent = Utils.getInitials(user.name);
+        if (name) name.textContent = user.name;
+        if (role) role.textContent = user.role;
+      }
+      document.getElementById('lastUpdated').textContent = 'Updated: ' + new Date().toLocaleTimeString();
+      loadDashboard();
+    });
+  </script>
+</body>
+</html>

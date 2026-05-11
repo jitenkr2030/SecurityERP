@@ -1,0 +1,15 @@
+{
+  "name": "patrol",
+  "version": "1.0.0",
+  "description": "Patrol management module — scheduling, checkpoint tracking, compliance",
+  "author": "Security ERP Team",
+  "icon": "route",
+  "routes": { "page": "/patrol", "api": "/api/patrols" },
+  "permissions": ["patrol.read", "patrol.create", "patrol.update"],
+  "menu": { "label": "Patrol", "icon": "route", "order": 3, "roles": ["admin", "manager", "supervisor"] },
+  "submenus": [
+    { "label": "All Patrols", "path": "/patrol", "order": 1 },
+    { "label": "Checkpoints", "path": "/patrol/checkpoints", "order": 2 },
+    { "label": "Reports", "path": "/patrol/report", "order": 3 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "incidents",
+  "version": "1.0.0",
+  "description": "Incident management module — reporting, tracking, escalation",
+  "author": "Security ERP Team",
+  "icon": "alert-triangle",
+  "routes": { "page": "/incidents", "api": "/api/incidents" },
+  "permissions": ["incidents.read", "incidents.create", "incidents.escalate", "incidents.close"],
+  "menu": { "label": "Incidents", "icon": "alert-triangle", "order": 5, "roles": ["admin", "manager", "supervisor", "controlroom"] },
+  "submenus": [
+    { "label": "All Incidents", "path": "/incidents", "order": 1 },
+    { "label": "Report Incident", "path": "/incidents/new", "order": 2, "permission": "incidents.create" }
+  ]
+}

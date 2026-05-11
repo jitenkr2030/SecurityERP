@@ -1,0 +1,30 @@
+{
+  "name": "patrols",
+  "description": "Patrol schedules and tracking",
+  "schema": {
+    "id": { "type": "string", "required": true },
+    "patrolCode": { "type": "string" },
+    "siteId": { "type": "string", "required": true },
+    "siteName": { "type": "string" },
+    "guardId": { "type": "string", "required": true },
+    "guardName": { "type": "string" },
+    "clientId": { "type": "string" },
+    "scheduledDate": { "type": "string", "format": "date", "required": true },
+    "scheduledTime": { "type": "string", "required": true },
+    "route": { "type": "string" },
+    "checkpoints": { "type": "array" },
+    "totalCheckpoints": { "type": "number", "min": 0 },
+    "completedCheckpoints": { "type": "number", "min": 0 },
+    "status": { "type": "string", "enum": ["scheduled", "in_progress", "completed", "missed", "partial"] },
+    "startedAt": { "type": "string", "format": "datetime" },
+    "completedAt": { "type": "string", "format": "datetime" },
+    "duration": { "type": "number", "min": 0 },
+    "distance": { "type": "number", "min": 0 },
+    "notes": { "type": "string" },
+    "createdAt": { "type": "string", "format": "datetime" },
+    "updatedAt": { "type": "string", "format": "datetime" },
+    "createdBy": { "type": "string" }
+  },
+  "indexes": ["id", "siteId", "guardId", "scheduledDate", "status"],
+  "required": ["siteId", "guardId", "scheduledDate", "scheduledTime"]
+}

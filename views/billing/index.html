@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing — Security ERP</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="app-container">
+    <nav id="sidebar" class="sidebar">
+      <div class="sidebar-header"><div class="logo">SE</div><h2>Security ERP</h2></div>
+      <div class="sidebar-nav">
+        <a href="/dashboard" class="nav-item"><span class="nav-icon">&#127968;</span> Dashboard</a>
+        <a href="/controlroom" class="nav-item"><span class="nav-icon">&#128187;</span> Control Room</a>
+        <a href="/guards" class="nav-item"><span class="nav-icon">&#128100;</span> Guards</a>
+        <a href="/clients" class="nav-item"><span class="nav-icon">&#128188;</span> Clients</a>
+        <a href="/sites" class="nav-item"><span class="nav-icon">&#127970;</span> Sites</a>
+        <a href="/attendance" class="nav-item"><span class="nav-icon">&#128197;</span> Attendance</a>
+        <a href="/patrol" class="nav-item"><span class="nav-icon">&#128208;</span> Patrols</a>
+        <a href="/incidents" class="nav-item"><span class="nav-icon">&#9888;</span> Incidents</a>
+        <a href="/visitors" class="nav-item"><span class="nav-icon">&#128101;</span> Visitors</a>
+        <a href="/shifts" class="nav-item"><span class="nav-icon">&#128338;</span> Shifts</a>
+        <a href="/payroll" class="nav-item"><span class="nav-icon">&#128176;</span> Payroll</a>
+        <a href="/billing" class="nav-item active"><span class="nav-icon">&#128196;</span> Billing</a>
+        <a href="/reports" class="nav-item"><span class="nav-icon">&#128202;</span> Reports</a>
+        <a href="/settings" class="nav-item"><span class="nav-icon">&#9881;</span> Settings</a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-details"><div class="user-name" id="userName">Admin</div><div class="user-role" id="userRole">admin</div></div>
+        </div>
+      </div>
+    </nav>
+    <main class="main-content">
+      <header class="page-header">
+        <div class="header-left">
+          <button class="menu-toggle" onclick="toggleSidebar()">&#9776;</button>
+          <h1>Billing</h1>
+        </div>
+        <div class="header-actions"></div>
+      </header>
+      <div class="page-body">
+        <div class="card">
+          <div class="card-body">
+            <div class="empty-state">
+              <div class="empty-icon">&#128196;</div>
+              <h3>Billing</h3>
+              <p>This page is ready for content. Data will load from the API endpoints.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/utils.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var u = App.getStoredUser();
+      if (u) { document.getElementById('userAvatar').textContent = Utils.getInitials(u.name); document.getElementById('userName').textContent = u.name; document.getElementById('userRole').textContent = u.role; }
+    });
+  </script>
+</body>
+</html>

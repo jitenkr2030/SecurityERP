@@ -1,0 +1,17 @@
+{
+  "name": "auth",
+  "version": "1.0.0",
+  "description": "Authentication and authorization plugin with JWT tokens, session management, and role-based access control",
+  "author": "Security ERP Team",
+  "main": "index.js",
+  "dependencies": [],
+  "config": {
+    "jwtSecret": "",
+    "jwtExpires": "24h",
+    "refreshExpires": "7d",
+    "maxLoginAttempts": 5,
+    "lockDuration": 1800000,
+    "passwordMinLength": 8,
+    "sessionTimeout": 7200
+  }
+}

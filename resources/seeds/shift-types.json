@@ -1,0 +1,52 @@
+[
+  {
+    "id": "shift_morning",
+    "name": "Morning Shift",
+    "code": "morning",
+    "startTime": "06:00",
+    "endTime": "14:00",
+    "duration": 480,
+    "color": "#f39c12",
+    "isActive": true
+  },
+  {
+    "id": "shift_afternoon",
+    "name": "Afternoon Shift",
+    "code": "afternoon",
+    "startTime": "14:00",
+    "endTime": "22:00",
+    "duration": 480,
+    "color": "#3498db",
+    "isActive": true
+  },
+  {
+    "id": "shift_night",
+    "name": "Night Shift",
+    "code": "night",
+    "startTime": "22:00",
+    "endTime": "06:00",
+    "duration": 480,
+    "color": "#9b59b6",
+    "isActive": true
+  },
+  {
+    "id": "shift_fullday",
+    "name": "Full Day Shift",
+    "code": "full_day",
+    "startTime": "08:00",
+    "endTime": "20:00",
+    "duration": 720,
+    "color": "#27ae60",
+    "isActive": true
+  },
+  {
+    "id": "shift_rotational",
+    "name": "Rotational Shift",
+    "code": "rotational",
+    "startTime": "08:00",
+    "endTime": "08:00",
+    "duration": 1440,
+    "color": "#e74c3c",
+    "isActive": true
+  }
+]

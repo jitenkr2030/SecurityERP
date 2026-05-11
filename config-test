@@ -1,0 +1,66 @@
+# =================================================================
+# Security ERP — Test Configuration
+# =================================================================
+
+name=Security ERP [TEST]
+version=1.0.0
+
+# Server
+port=3999
+ip=127.0.0.1
+hostname=localhost
+secret=test-secret-key
+
+# Debug mode
+debug=true
+
+# Logging — minimal for test
+logger=false
+logger-console=false
+
+# Security
+default-maximum-file-size=5
+default-maximum-request-length=2
+default-request-timeout=10000
+default-encoding=utf-8
+
+# CORS
+allow-origins=*
+
+# Database — separate test DB
+db-path=db-test/
+
+# JWT
+jwt-secret=test-jwt-secret
+jwt-expires=1h
+jwt-refresh-expires=1d
+
+# Session
+default-session-timeout=3600
+default-session-cookie=security_erp_test
+
+# Email — disabled for test
+smtp-host=localhost
+smtp-port=1025
+smtp-secure=false
+smtp-user=
+smtp-pass=
+smtp-from=Test <test@localhost>
+
+# Upload paths
+upload-path=public/uploads-test/
+upload-guards=public/uploads-test/guards/
+upload-incidents=public/uploads-test/incidents/
+upload-visitors=public/uploads-test/visitors/
+upload-temp=public/uploads-test/temp/
+
+# Pagination
+default-page-size=5
+maximum-page-size=20
+
+# Company defaults
+company-name=Security ERP Test
+company-gstin=TESTGSTIN1234
+company-address=Test Address
+company-phone=+00-00-00000000
+company-email=test@localhost

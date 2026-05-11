@@ -1,0 +1,50 @@
+[
+  {
+    "id": "role_admin",
+    "name": "Administrator",
+    "code": "admin",
+    "description": "Full system access with all permissions",
+    "level": 1,
+    "isActive": true
+  },
+  {
+    "id": "role_manager",
+    "name": "Manager",
+    "code": "manager",
+    "description": "Manages operations, guards, clients, and reports",
+    "level": 2,
+    "isActive": true
+  },
+  {
+    "id": "role_supervisor",
+    "name": "Supervisor",
+    "code": "supervisor",
+    "description": "Supervises guards and site operations",
+    "level": 3,
+    "isActive": true
+  },
+  {
+    "id": "role_guard",
+    "name": "Security Guard",
+    "code": "guard",
+    "description": "Field guard with attendance and patrol access",
+    "level": 4,
+    "isActive": true
+  },
+  {
+    "id": "role_client",
+    "name": "Client",
+    "code": "client",
+    "description": "Client portal with read-only access to their sites",
+    "level": 5,
+    "isActive": true
+  },
+  {
+    "id": "role_controlroom",
+    "name": "Control Room Operator",
+    "code": "controlroom",
+    "description": "Live monitoring, alert management, and dispatch",
+    "level": 3,
+    "isActive": true
+  }
+]

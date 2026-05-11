@@ -1,0 +1,15 @@
+{
+  "name": "payroll",
+  "version": "1.0.0",
+  "description": "Payroll module — salary calculation, approval, payslip generation",
+  "author": "Security ERP Team",
+  "icon": "wallet",
+  "routes": { "page": "/payroll", "api": "/api/payroll" },
+  "permissions": ["payroll.read", "payroll.create", "payroll.approve"],
+  "menu": { "label": "Payroll", "icon": "wallet", "order": 7, "roles": ["admin", "manager"] },
+  "submenus": [
+    { "label": "All Records", "path": "/payroll", "order": 1 },
+    { "label": "Generate", "path": "/payroll/generate", "order": 2, "permission": "payroll.create" },
+    { "label": "Reports", "path": "/payroll/report", "order": 3 }
+  ]
+}

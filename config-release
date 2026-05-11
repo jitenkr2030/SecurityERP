@@ -1,0 +1,67 @@
+# =================================================================
+# Security ERP — Release/Staging Configuration
+# =================================================================
+
+name=Security ERP [STAGING]
+version=1.0.0
+
+# Server
+port=3000
+ip=0.0.0.0
+hostname=staging.securityerp.com
+secret=${APP_SECRET}
+
+# Debug mode
+debug=false
+
+# Logging
+logger=true
+logger-console=true
+logger-dateformat=yyyy-MM-dd HH:mm:ss
+
+# Security
+default-maximum-file-size=15
+default-maximum-request-length=5
+default-request-timeout=30000
+default-encoding=utf-8
+
+# CORS
+allow-origins=https://staging.securityerp.com
+
+# Database
+db-path=db/
+
+# JWT
+jwt-secret=${JWT_SECRET}
+jwt-expires=24h
+jwt-refresh-expires=7d
+
+# Session
+default-session-timeout=7200
+default-session-cookie=security_erp_session
+
+# Email SMTP
+smtp-host=${SMTP_HOST}
+smtp-port=587
+smtp-secure=false
+smtp-user=${SMTP_USER}
+smtp-pass=${SMTP_PASS}
+smtp-from=Security ERP <noreply@securityerp.com>
+
+# Upload paths
+upload-path=public/uploads/
+upload-guards=public/uploads/guards/
+upload-incidents=public/uploads/incidents/
+upload-visitors=public/uploads/visitors/
+upload-temp=public/uploads/temp/
+
+# Pagination
+default-page-size=25
+maximum-page-size=100
+
+# Company defaults
+company-name=Security ERP Corp
+company-gstin=${COMPANY_GSTIN}
+company-address=${COMPANY_ADDRESS}
+company-phone=${COMPANY_PHONE}
+company-email=${COMPANY_EMAIL}

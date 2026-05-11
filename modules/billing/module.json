@@ -1,0 +1,15 @@
+{
+  "name": "billing",
+  "version": "1.0.0",
+  "description": "Billing module — invoice generation, payment tracking, financial reports",
+  "author": "Security ERP Team",
+  "icon": "receipt",
+  "routes": { "page": "/billing", "api": "/api/billing" },
+  "permissions": ["billing.read", "billing.create", "billing.approve"],
+  "menu": { "label": "Billing", "icon": "receipt", "order": 8, "roles": ["admin", "manager"] },
+  "submenus": [
+    { "label": "All Invoices", "path": "/billing", "order": 1 },
+    { "label": "New Invoice", "path": "/billing/invoice", "order": 2, "permission": "billing.create" },
+    { "label": "Reports", "path": "/billing/report", "order": 3 }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "gps",
+  "description": "GPS location tracking records",
+  "schema": {
+    "id": { "type": "string", "required": true },
+    "guardId": { "type": "string", "required": true },
+    "latitude": { "type": "number", "required": true, "min": -90, "max": 90 },
+    "longitude": { "type": "number", "required": true, "min": -180, "max": 180 },
+    "accuracy": { "type": "number", "min": 0 },
+    "altitude": { "type": "number" },
+    "speed": { "type": "number", "min": 0 },
+    "heading": { "type": "number", "min": 0, "max": 360 },
+    "battery": { "type": "number", "min": 0, "max": 100 },
+    "isMoving": { "type": "boolean" },
+    "isInsideGeofence": { "type": "boolean" },
+    "distanceFromSite": { "type": "number" },
+    "source": { "type": "string", "enum": ["gps", "network", "passive"] },
+    "timestamp": { "type": "string", "format": "datetime", "required": true }
+  },
+  "indexes": ["id", "guardId", "timestamp"],
+  "required": ["guardId", "latitude", "longitude", "timestamp"],
+  "ttl": "7200"
+}

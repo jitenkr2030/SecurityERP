@@ -1,0 +1,27 @@
+{
+  "name": "users",
+  "description": "System user accounts",
+  "schema": {
+    "id": { "type": "string", "required": true },
+    "name": { "type": "string", "required": true, "minLength": 2, "maxLength": 100 },
+    "email": { "type": "string", "required": true, "format": "email", "unique": true },
+    "password": { "type": "string", "required": true },
+    "role": { "type": "string", "required": true, "enum": ["admin", "manager", "supervisor", "guard", "client", "controlroom"] },
+    "phone": { "type": "string" },
+    "avatar": { "type": "string" },
+    "status": { "type": "string", "enum": ["active", "inactive", "locked", "pending"] },
+    "isFirstLogin": { "type": "boolean" },
+    "failedLoginAttempts": { "type": "number", "min": 0 },
+    "lastLoginAt": { "type": "string", "format": "datetime" },
+    "lastLoginIp": { "type": "string" },
+    "passwordChangedAt": { "type": "string", "format": "datetime" },
+    "passwordResetToken": { "type": "string" },
+    "passwordResetExpires": { "type": "string", "format": "datetime" },
+    "preferences": { "type": "object" },
+    "createdAt": { "type": "string", "format": "datetime" },
+    "updatedAt": { "type": "string", "format": "datetime" },
+    "createdBy": { "type": "string" }
+  },
+  "indexes": ["id", "email", "role", "status"],
+  "required": ["name", "email", "password", "role"]
+}

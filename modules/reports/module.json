@@ -1,0 +1,16 @@
+{
+  "name": "reports",
+  "version": "1.0.0",
+  "description": "Reports module — attendance, patrol, financial, performance reports",
+  "author": "Security ERP Team",
+  "icon": "bar-chart-2",
+  "routes": { "page": "/reports", "api": "/api/reports" },
+  "permissions": ["reports.read", "reports.export"],
+  "menu": { "label": "Reports", "icon": "bar-chart-2", "order": 9, "roles": ["admin", "manager", "client"] },
+  "submenus": [
+    { "label": "Overview", "path": "/reports", "order": 1 },
+    { "label": "Attendance", "path": "/reports/attendance", "order": 2 },
+    { "label": "Patrol", "path": "/reports/patrol", "order": 3 },
+    { "label": "Financial", "path": "/reports/financial", "order": 4 }
+  ]
+}

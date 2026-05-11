@@ -1,0 +1,10 @@
+[
+  { "id": "desg_01", "name": "Security Guard", "code": "SG", "level": 1, "basicSalary": 15000 },
+  { "id": "desg_02", "name": "Senior Guard", "code": "SRG", "level": 2, "basicSalary": 18000 },
+  { "id": "desg_03", "name": "Head Guard", "code": "HG", "level": 3, "basicSalary": 20000 },
+  { "id": "desg_04", "name": "Security Supervisor", "code": "SS", "level": 4, "basicSalary": 25000 },
+  { "id": "desg_05", "name": "Armed Guard", "code": "AG", "level": 2, "basicSalary": 22000 },
+  { "id": "desg_06", "name": "Personal Security Officer", "code": "PSO", "level": 3, "basicSalary": 24000 },
+  { "id": "desg_07", "name": "Lady Guard", "code": "LG", "level": 1, "basicSalary": 15000 },
+  { "id": "desg_08", "name": "Security Officer", "code": "SO", "level": 5, "basicSalary": 30000 }
+]

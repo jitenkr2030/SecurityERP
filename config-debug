@@ -1,0 +1,68 @@
+# =================================================================
+# Security ERP — Debug/Development Configuration
+# =================================================================
+
+name=Security ERP [DEV]
+version=1.0.0
+
+# Server
+port=3000
+ip=0.0.0.0
+hostname=localhost
+secret=dev-secret-change-in-production
+
+# Debug mode
+debug=true
+
+# Logging — verbose in development
+logger=true
+logger-console=true
+logger-dateformat=yyyy-MM-dd HH:mm:ss
+default-response-headers={"X-Powered-By":"SecurityERP"}
+
+# Security — relaxed for development
+default-maximum-file-size=50
+default-maximum-request-length=20
+default-request-timeout=120000
+default-encoding=utf-8
+
+# CORS
+allow-origins=*
+
+# Database
+db-path=db/
+
+# JWT
+jwt-secret=dev-jwt-secret-change-in-production
+jwt-expires=72h
+jwt-refresh-expires=30d
+
+# Session
+default-session-timeout=86400
+default-session-cookie=security_erp_dev
+
+# Email — log only in dev
+smtp-host=localhost
+smtp-port=1025
+smtp-secure=false
+smtp-user=
+smtp-pass=
+smtp-from=Security ERP Dev <dev@localhost>
+
+# Upload paths
+upload-path=public/uploads/
+upload-guards=public/uploads/guards/
+upload-incidents=public/uploads/incidents/
+upload-visitors=public/uploads/visitors/
+upload-temp=public/uploads/temp/
+
+# Pagination
+default-page-size=10
+maximum-page-size=50
+
+# Company defaults
+company-name=Security ERP Dev
+company-gstin=07AABCS1234A1Z5
+company-address=123 Dev Lane, New Delhi, India 110001
+company-phone=+91-11-00000000
+company-email=dev@localhost

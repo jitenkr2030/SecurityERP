@@ -1,0 +1,16 @@
+{
+  "name": "filestorage",
+  "version": "1.0.0",
+  "description": "File storage plugin with upload management, image optimization, and file type validation",
+  "author": "Security ERP Team",
+  "main": "index.js",
+  "dependencies": ["sharp"],
+  "config": {
+    "maxFileSizeMB": 10,
+    "allowedImageTypes": ["image/jpeg", "image/png", "image/gif", "image/webp"],
+    "allowedDocTypes": ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
+    "uploadPath": "public/uploads/",
+    "imageQuality": 85,
+    "thumbnailSize": 300
+  }
+}

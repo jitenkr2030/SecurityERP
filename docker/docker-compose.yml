@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: security-erp-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - erp-data:/app/db
+      - erp-uploads:/app/public/uploads
+      - erp-logs:/app/logs
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    networks:
+      - erp-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: security-erp-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - nginx-certs:/etc/nginx/certs
+    depends_on:
+      - app
+    networks:
+      - erp-network
+
+volumes:
+  erp-data:
+  erp-uploads:
+  erp-logs:
+  nginx-certs:
+
+networks:
+  erp-network:
+    driver: bridge

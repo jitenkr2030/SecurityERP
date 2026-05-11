@@ -1,0 +1,26 @@
+{
+  "name": "shifts",
+  "description": "Shift definitions and assignments",
+  "schema": {
+    "id": { "type": "string", "required": true },
+    "name": { "type": "string", "required": true },
+    "type": { "type": "string", "enum": ["morning", "afternoon", "evening", "night", "full_day", "rotational"] },
+    "startTime": { "type": "string", "required": true },
+    "endTime": { "type": "string", "required": true },
+    "siteId": { "type": "string", "required": true },
+    "siteName": { "type": "string" },
+    "requiredGuards": { "type": "number", "min": 1, "max": 100 },
+    "assignedGuards": { "type": "array" },
+    "days": { "type": "array" },
+    "breakDuration": { "type": "number", "min": 0 },
+    "gracePeriod": { "type": "number", "min": 0 },
+    "overtimeThreshold": { "type": "number", "min": 0 },
+    "color": { "type": "string" },
+    "isActive": { "type": "boolean" },
+    "createdAt": { "type": "string", "format": "datetime" },
+    "updatedAt": { "type": "string", "format": "datetime" },
+    "createdBy": { "type": "string" }
+  },
+  "indexes": ["id", "siteId", "type", "isActive"],
+  "required": ["name", "startTime", "endTime", "siteId"]
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control Room — Security ERP</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/controlroom.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <div class="app-container">
+    <nav id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">SE</div>
+        <h2>Security ERP</h2>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section">Main</div>
+        <a href="/dashboard" class="nav-item"><span class="nav-icon">&#127968;</span> Dashboard</a>
+        <a href="/controlroom" class="nav-item active"><span class="nav-icon">&#128187;</span> Control Room</a>
+        <div class="nav-section">Operations</div>
+        <a href="/guards" class="nav-item"><span class="nav-icon">&#128100;</span> Guards</a>
+        <a href="/attendance" class="nav-item"><span class="nav-icon">&#128197;</span> Attendance</a>
+        <a href="/patrol" class="nav-item"><span class="nav-icon">&#128208;</span> Patrols</a>
+        <a href="/incidents" class="nav-item"><span class="nav-icon">&#9888;</span> Incidents</a>
+        <a href="/reports" class="nav-item"><span class="nav-icon">&#128202;</span> Reports</a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-details">
+            <div class="user-name" id="userName">Controller</div>
+            <div class="user-role" id="userRole">controlroom</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div class="header-left">
+          <button class="menu-toggle" onclick="toggleSidebar()">&#9776;</button>
+          <h1>Control Room</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-outline btn-sm" onclick="broadcastMessage()">&#128226; Broadcast</button>
+          <button class="btn btn-outline btn-sm" onclick="loadControlRoomOverview()">&#8635; Refresh</button>
+        </div>
+      </header>
+
+      <!-- SOS Banner -->
+      <div class="cr-sos-banner" id="sosBanner">
+        <span class="sos-icon">&#128680;</span>
+        <span class="sos-text">SOS Alert — Emergency</span>
+        <button class="sos-action" onclick="dismissSOS()">Dismiss</button>
+      </div>
+
+      <div class="controlroom-container">
+        <!-- Map Section -->
+        <div class="cr-map-section">
+          <div class="cr-map-controls">
+            <button class="btn btn-sm" onclick="centerMap()">&#127758; Center</button>
+            <button class="btn btn-sm" onclick="loadGuardLocations()">&#128205; Refresh Markers</button>
+          </div>
+          <div id="crMap" class="cr-map"></div>
+          <div class="cr-map-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#27ae60;"></div> Online</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#95a5a6;"></div> Offline</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#e74c3c;"></div> Low Battery / Alert</div>
+          </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="cr-panel">
+          <div class="cr-stats-strip">
+            <div class="cr-stat-item"><div class="cr-stat-value" id="crOnDuty">—</div><div class="cr-stat-label">On Duty</div></div>
+            <div class="cr-stat-item"><div class="cr-stat-value" id="crPresent">—</div><div class="cr-stat-label">Present</div></div>
+            <div class="cr-stat-item"><div class="cr-stat-value" id="crAlerts">—</div><div class="cr-stat-label">Alerts</div></div>
+            <div class="cr-stat-item"><div class="cr-stat-value" id="crPatrols">—</div><div class="cr-stat-label">Patrols</div></div>
+          </div>
+
+          <div class="cr-panel-tabs">
+            <div class="cr-panel-tab active" data-tab="guards" onclick="switchPanelTab('guards')">Guards <span class="count" id="guardTabCount">0</span></div>
+            <div class="cr-panel-tab" data-tab="alerts" onclick="switchPanelTab('alerts')">Alerts <span class="count" id="alertTabCount">0</span></div>
+          </div>
+
+          <div class="cr-panel-content">
+            <div id="panel-guards" class="cr-panel-section active">
+              <div id="guardList"><div class="loading-overlay"><div class="spinner"></div></div></div>
+            </div>
+            <div id="panel-alerts" class="cr-panel-section">
+              <div id="alertList"><div class="loading-overlay"><div class="spinner"></div></div></div>
+            </div>
+          </div>
+
+          <div class="cr-quick-actions">
+            <div class="cr-quick-action" onclick="broadcastMessage()">&#128226; Broadcast</div>
+            <div class="cr-quick-action" onclick="window.location.href='/incidents/new'">&#10010; Report Incident</div>
+            <div class="cr-quick-action" onclick="window.location.href='/attendance/realtime'">&#128197; Attendance</div>
+            <div class="cr-quick-action" onclick="window.location.href='/patrol'">&#128208; Patrols</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/controlroom.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var user = App.getStoredUser();
+      if (user) {
+        document.getElementById('userAvatar').textContent = Utils.getInitials(user.name);
+        document.getElementById('userName').textContent = user.name;
+        document.getElementById('userRole').textContent = user.role;
+      }
+      initControlRoom();
+    });
+  </script>
+</body>
+</html>

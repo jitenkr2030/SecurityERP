@@ -1,0 +1,10 @@
+{
+  "name": "controlroom",
+  "version": "1.0.0",
+  "description": "Control room module — live monitoring, dispatch, alert management",
+  "author": "Security ERP Team",
+  "icon": "monitor",
+  "routes": { "page": "/controlroom", "api": "/api/controlroom" },
+  "permissions": ["controlroom.read", "controlroom.command"],
+  "menu": { "label": "Control Room", "icon": "monitor", "order": 0, "roles": ["admin", "manager", "controlroom"] }
+}

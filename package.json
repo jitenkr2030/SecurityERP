@@ -1,0 +1,27 @@
+{
+  "name": "security-erp",
+  "version": "1.0.0",
+  "description": "Enterprise Resource Planning for Security Guard Management",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "debug": "node index.js",
+    "test": "node index.js --test",
+    "seed": "node scripts/seed-database.js",
+    "migrate": "node scripts/migrate.js",
+    "backup": "node scripts/backup.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "node-cron": "^3.0.3",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.33.2",
+    "total4": "^0.0.99",
+    "total5": "^0.0.16",
+    "uuid": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

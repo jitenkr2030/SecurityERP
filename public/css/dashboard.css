@@ -1,0 +1,215 @@
+/* =================================================================
+   Security ERP — Dashboard Styles
+   ================================================================= */
+
+/* --- Dashboard Grid --- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px 24px;
+}
+
+.dashboard-grid .full-width { grid-column: 1 / -1; }
+
+/* --- Quick Stats --- */
+.quick-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.quick-stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.quick-stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  opacity: 0.06;
+  transform: translate(20%, -20%);
+}
+
+.quick-stat-card.guards::after { background: var(--accent); }
+.quick-stat-card.attendance::after { background: var(--success); }
+.quick-stat-card.patrols::after { background: var(--info); }
+.quick-stat-card.alerts::after { background: var(--warning); }
+
+.quick-stat-card .stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.quick-stat-card.guards .stat-icon { background: rgba(233,69,96,0.1); color: var(--accent); }
+.quick-stat-card.attendance .stat-icon { background: rgba(39,174,96,0.1); color: var(--success); }
+.quick-stat-card.patrols .stat-icon { background: rgba(52,152,219,0.1); color: var(--info); }
+.quick-stat-card.alerts .stat-icon { background: rgba(243,156,18,0.1); color: var(--warning); }
+
+.quick-stat-card .stat-number { font-size: 32px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+.quick-stat-card .stat-title { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+.quick-stat-card .stat-subtitle { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+
+/* --- Chart Cards --- */
+.chart-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+}
+
+.chart-card .chart-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chart-card .chart-header h3 { font-size: 14px; font-weight: 600; }
+
+.chart-card .chart-body { padding: 16px 20px; position: relative; min-height: 250px; }
+
+.chart-card canvas { width: 100% !important; max-height: 300px; }
+
+/* --- Activity Feed --- */
+.activity-feed { max-height: 400px; overflow-y: auto; }
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-light);
+  transition: var(--transition);
+}
+
+.activity-item:hover { background: #fafbfc; }
+
+.activity-item .activity-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.activity-item .activity-icon.attendance { background: #e8f5e9; color: #2e7d32; }
+.activity-item .activity-icon.incident { background: #ffebee; color: #c62828; }
+.activity-item .activity-icon.alert { background: #fff3e0; color: #e65100; }
+.activity-item .activity-icon.visitor { background: #e3f2fd; color: #1565c0; }
+.activity-item .activity-icon.patrol { background: #f3e5f5; color: #6a1b9a; }
+.activity-item .activity-icon.system { background: #eceff1; color: #546e7a; }
+
+.activity-item .activity-content { flex: 1; min-width: 0; }
+.activity-item .activity-text { font-size: 13px; line-height: 1.4; }
+.activity-item .activity-time { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+/* --- Site Summary Cards --- */
+.site-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.site-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  transition: var(--transition);
+}
+
+.site-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.site-card .site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.site-card .site-name { font-size: 14px; font-weight: 600; }
+
+.site-card .site-meta { font-size: 12px; color: var(--text-secondary); margin-bottom: 14px; }
+
+.site-card .site-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.site-card .site-stat { text-align: center; padding: 8px; background: #f8f9fa; border-radius: var(--radius-sm); }
+.site-card .site-stat .value { font-size: 18px; font-weight: 700; }
+.site-card .site-stat .label { font-size: 10px; color: var(--text-secondary); text-transform: uppercase; }
+
+.site-card .staffing-bar {
+  height: 6px;
+  background: #eee;
+  border-radius: 3px;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.site-card .staffing-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.staffing-fill.full { background: var(--success); }
+.staffing-fill.partial { background: var(--warning); }
+.staffing-fill.low { background: var(--danger); }
+
+/* --- Recent Alerts Widget --- */
+.recent-alerts {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+}
+
+.recent-alerts .widget-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.recent-alerts .widget-header h3 { font-size: 14px; font-weight: 600; }
+
+/* --- Responsive Dashboard --- */
+@media (max-width: 1024px) {
+  .quick-stats { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .quick-stats { grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+  .quick-stat-card .stat-number { font-size: 24px; }
+  .site-grid { grid-template-columns: 1fr; }
+  .dashboard-grid { padding: 12px; gap: 12px; }
+}

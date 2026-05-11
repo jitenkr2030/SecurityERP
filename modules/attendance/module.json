@@ -1,0 +1,15 @@
+{
+  "name": "attendance",
+  "version": "1.0.0",
+  "description": "Attendance tracking module — check-in/out, shift management, reports",
+  "author": "Security ERP Team",
+  "icon": "calendar-check",
+  "routes": { "page": "/attendance", "api": "/api/attendance" },
+  "permissions": ["attendance.read", "attendance.create", "attendance.update", "attendance.approve"],
+  "menu": { "label": "Attendance", "icon": "calendar-check", "order": 2, "roles": ["admin", "manager", "supervisor"] },
+  "submenus": [
+    { "label": "Today", "path": "/attendance", "order": 1 },
+    { "label": "Real-time", "path": "/attendance/realtime", "order": 2 },
+    { "label": "Reports", "path": "/attendance/report", "order": 3 }
+  ]
+}

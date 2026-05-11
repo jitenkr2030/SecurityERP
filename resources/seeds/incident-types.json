@@ -1,0 +1,17 @@
+[
+  { "id": "inc_theft", "name": "Theft", "code": "theft", "severity": "high", "icon": "lock", "isActive": true },
+  { "id": "inc_trespass", "name": "Trespassing", "code": "trespassing", "severity": "medium", "icon": "user-x", "isActive": true },
+  { "id": "inc_vandalism", "name": "Vandalism", "code": "vandalism", "severity": "medium", "icon": "tool", "isActive": true },
+  { "id": "inc_fire", "name": "Fire", "code": "fire", "severity": "critical", "icon": "flame", "isActive": true },
+  { "id": "inc_medical", "name": "Medical Emergency", "code": "medical_emergency", "severity": "critical", "icon": "heart", "isActive": true },
+  { "id": "inc_assault", "name": "Assault", "code": "assault", "severity": "critical", "icon": "alert-triangle", "isActive": true },
+  { "id": "inc_suspicious", "name": "Suspicious Activity", "code": "suspicious_activity", "severity": "low", "icon": "eye", "isActive": true },
+  { "id": "inc_equipment", "name": "Equipment Failure", "code": "equipment_failure", "severity": "low", "icon": "settings", "isActive": true },
+  { "id": "inc_power", "name": "Power Outage", "code": "power_outage", "severity": "medium", "icon": "zap-off", "isActive": true },
+  { "id": "inc_natural", "name": "Natural Disaster", "code": "natural_disaster", "severity": "critical", "icon": "cloud-lightning", "isActive": true },
+  { "id": "inc_vehicle", "name": "Vehicle Incident", "code": "vehicle_incident", "severity": "high", "icon": "truck", "isActive": true },
+  { "id": "inc_substance", "name": "Substance Abuse", "code": "substance_abuse", "severity": "high", "icon": "alert-circle", "isActive": true },
+  { "id": "inc_harassment", "name": "Harassment", "code": "harassment", "severity": "high", "icon": "user-minus", "isActive": true },
+  { "id": "inc_safety", "name": "Safety Violation", "code": "safety_violation", "severity": "medium", "icon": "shield-off", "isActive": true },
+  { "id": "inc_other", "name": "Other", "code": "other", "severity": "low", "icon": "more-horizontal", "isActive": true }
+]

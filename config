@@ -1,0 +1,13 @@
+name                       : Security ERP
+version                    : 1.0.0
+secret                     : security-erp-secret-change-me-in-production-2024
+port                       : 3000
+language                   : en
+default-security           : true
+allow-gzip                 : true
+allow-websocket            : true
+static-accepts             : .css,.js,.jpg,.jpeg,.png,.gif,.ico,.svg,.woff,.woff2,.ttf,.eot,.json,.xml,.map
+default-maximum-file-descriptors : 20
+default-request-maximum-size     : 20MB
+allow-origin               : *
+logger                     : true
